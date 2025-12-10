@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PEC Palmar de Bravo — Agua y Comunidad</title>
+  <meta name="description" content="Proyecto Escolar Comunitario (PEC) para la defensa del agua en Palmar de Bravo, PUE. Uso responsable, reutilización de aguas grises, datos locales y soluciones." />
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    :root{
+      --bg: #0f172a;        /* slate-900 */
+      --panel: #111827;     /* gray-900 */
+      --text: #f8fafc;      /* slate-50 */
+      --muted: #cbd5e1;     /* slate-300 */
+      --accent: #22d3ee;    /* cyan-400 */
+      --accent-2: #a78bfa;  /* violet-400 */
+      --good: #10b981;      /* emerald-500 */
+      --warn: #f59e0b;      /* amber-500 */
+      --bad: #ef4444;       /* red-500 */
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #f8fafc;
+        --panel: #ffffff;
+        --text: #0f172a;
+        --muted: #334155;
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(34,211,238,.15), transparent 60%), 
+                  radial-gradient(1200px 600px at 85% -20%, rgba(167,139,250,.15), transparent 60%), 
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header{
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .hero{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 20px 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .hero h1{
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.1;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+    .hero p{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: clamp(15px, 2vw, 18px);
+    }
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(34,211,238,.15), rgba(167,139,250,.15));
+      border: 1px solid rgba(255,255,255,.12);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .hero-visual{
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      background:
+        radial-gradient(220px 160px at 78% 5%, rgba(34,211,238,.2), transparent 60%),
+        radial-gradient(220px 160px at 15% 85%, rgba(167,139,250,.18), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));
+      border: 1px solid rgba(255,255,255,.12);
+      overflow: hidden;
+    }
+    .hero-visual img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mix-blend-mode: luminosity;
+      opacity: .85;
+      filter: saturate(0.9) contrast(1.05) brightness(1.05);
+    }
+    .container{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+    section{
+      margin: 28px 0;
+      padding: 22px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,0));
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    h2{
+      font-size: clamp(22px, 3vw, 28px);
+      margin: 0 0 14px;
+      letter-spacing: -0.01em;
+    }
+    h3{
+      font-size: clamp(18px, 2.4vw, 22px);
+      margin: 10px 0 8px;
+    }
+    p{margin: 0 0 10px}
+    .grid{
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+    .col-6{grid-column: span 6}
+    .col-4{grid-column: span 4}
+    .col-8{grid-column: span 8}
+    @media (max-width: 860px){
+      .hero{grid-template-columns: 1fr; padding-top: 36px}
+      .col-6, .col-4, .col-8{grid-column: 1 / -1}
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .card h4{
+      margin: 6px 0 6px;
+      font-size: 18px;
+    }
+    .badge{
+      display:inline-block;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 10px;
+      padding: 4px 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-right: 6px;
+    }
+    .list{
+      display: grid;
+      gap: 10px;
+    }
+    .list li{
+      list-style: none;
+      padding-left: 0;
+      position: relative;
+    }
+    .list li strong{color: var(--text)}
+    .cta-row{
+      display:flex; flex-wrap: wrap; gap:12px; margin-top:8px
+    }
+    .btn{
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.14);
+      color: var(--text);
+      background: linear-gradient(180deg, rgba(34,211,238,.15), rgba(167,139,250,.10));
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn.secondary{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));
+    }
+    .note{
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .kpis{
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 860px){ .kpis{grid-template-columns: 1fr 1fr} }
+    .kpi{
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      padding: 12px;
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,0));
+    }
+    .kpi .label{
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .kpi .value{
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .kpi .trend{font-size:12px}
+    .trend.good{color: var(--good)}
+    .trend.warn{color: var(--warn)}
+    .trend.bad{color: var(--bad)}
+
+    .chart-panel{
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,0));
+    }
+    canvas{width:100%; height:280px}
+    .flex{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:12px;
+    }
+    .gallery .item{
+      grid-column: span 4;
+      position: relative;
+      aspect-ratio: 4/3;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12);
+      background: #0b1020;
+    }
+    @media (max-width: 860px){ .gallery .item{grid-column: 1 / -1} }
+    .gallery .item img{
+      width:100%; height:100%; object-fit: cover;
+      filter: contrast(1.05) brightness(1.05);
+    }
+    .caption{
+      position:absolute;
+      inset:auto 0 0 0;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,.55));
+      color:#fff;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .status{
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .status .pill{
+      display:inline-flex; align-items:center; gap:6px;
+      padding: 6px 10px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      font-size:12px; color: var(--muted);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));
+    }
+
+    footer{
+      margin-top: 20px;
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .foot-links{display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+    .foot-links a{color: var(--muted); text-decoration: none; border-bottom: 1px dashed rgba(255,255,255,.2)}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="hero">
+      <div>
+        <span class="tag">Proyecto Escolar Comunitario • Palmar de Bravo, PUE</span>
+        <h1>PEC Agua y Comunidad: Cuidemos el agua, informemos y actuemos</h1>
+        <p>
+          Este sitio impulsa el uso responsable del agua, la identificación de fugas y zonas de riesgo, 
+          la reutilización de aguas grises, y la difusión de datos locales con gráficos interactivos y propuestas 
+          prácticas para la comunidad de Palmar de Bravo.
+        </p>
+        <div class="cta-row">
+          <button class="btn" onclick="scrollToId('uso-responsable')">Ver acciones clave</button>
+          <button class="btn secondary" onclick="scrollToId('datos')">Explorar datos y gráficos</button>
+          <button class="btn secondary" onclick="scrollToId('propuestas')">Conocer soluciones</button>
+        </div>
+        <p class="note">Hecho para informar, motivar y facilitar la participación ciudadana sin exagerar, con claridad y visuales.</p>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <!-- Imagen representativa: puedes reemplazar la ruta con una imagen local -->
+        <img src="https://th.bing.com/th/id/OIP.rY79wHqlO2VDO0hLEmnmfAHaEM?w=289&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="Agua en movimiento sobre superficie" />
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="contexto">
+      <h2>Contexto de palmar de bravo y el agua</h2>
+      <div class="grid">
+        <div class="col-8">
+          <p>
+            Palmar de Bravo vive desafíos relacionados con el acceso regular al agua y la presión sobre su infraestructura. 
+            La participación de escuelas, familias y autoridades es clave para monitorear consumos, detectar fugas y 
+            fortalecer prácticas como la captación pluvial y la reutilización segura de aguas grises.
+          </p>
+          <div class="status">
+            <span class="pill">Participación escolar</span>
+            <span class="pill">Monitoreo comunitario</span>
+            <span class="pill">Tecnologías accesibles</span>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="kpis">
+            <div class="kpi">
+              <div class="label">Viviendas con acceso al agua</div>
+              <div class="value">Alta, con variaciones</div>
+              <div class="trend warn">Riesgos en temporada seca</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Fugas reportadas</div>
+              <div class="value">Medio</div>
+              <div class="trend bad">Urge detección temprana</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Captación pluvial</div>
+              <div class="value">Baja–Media</div>
+              <div class="trend good">Potencial de crecimiento</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Reutilización de grises</div>
+              <div class="value">Baja</div>
+              <div class="trend warn">Falta difusión y filtros</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="uso-responsable">
+      <h2>Uso responsable del agua y detección de fugas</h2>
+      <div class="grid">
+        <div class="col-6">
+          <div class="card">
+            <h3>Acciones en casa</h3>
+            <ul class="list">
+              <li><strong>Revisar sanitarios:</strong> detecta fugas con colorante en la caja; si tiñe la taza sin descargar, hay fuga.</li>
+              <li><strong>Llaves y tuberías:</strong> observa goteos nocturnos; coloca recipientes para medir pérdidas diarias.</li>
+              <li><strong>Aireadores y regaderas:</strong> instala dispositivos de bajo flujo, ahorran agua sin perder confort.</li>
+              <li><strong>Manejo de detergentes:</strong> usa cantidades mínimas; facilita reutilización y evita obstrucciones del drenaje.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="card">
+            <h3>Identificar zonas de contaminación y riesgo</h3>
+            <ul class="list">
+              <li><strong>Puntos de descarga:</strong> evita verter aceites/solventes; localiza sitios donde se tiran residuos.</li>
+              <li><strong>Charcos persistentes:</strong> pueden indicar fugas subterráneas o drenajes tapados.</li>
+              <li><strong>Basura en canales:</strong> obstruye flujo; organiza jornadas de limpieza comunitaria.</li>
+              <li><strong>Registro ciudadano:</strong> usa el mapa interactivo para señalar puntos críticos (abajo).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="note">Consejo: una fuga pequeña puede desperdiciar decenas de litros al día. Actuar rápido ahorra agua y dinero.</div>
+    </section>
+
+    <section id="tecnologias">
+      <h2>Tecnologías de reutilización de aguas grises y captación pluvial</h2>
+      <div class="grid">
+        <div class="col-4">
+          <div class="card">
+            <span class="badge">Aguas grises</span>
+            <h4>Sistemas básicos de reuso</h4>
+            <p>Redirige agua de lavabos, regaderas o lavadoras a depósitos para riego y limpieza. Usa filtros simples para retener sólidos.</p>
+            <ul class="list">
+              <li><strong>Filtro de grava/arena:</strong> reduce turbidez y malos olores.</li>
+              <li><strong>Separación de jabones:</strong> prioriza biodegradables para proteger plantas y suelo.</li>
+              <li><strong>Riego por goteo:</strong> aplica en suelos permeables, evita contacto con frutas/verduras comestibles.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="card">
+            <span class="badge">Humedales</span>
+            <h4>Filtros naturales con plantas</h4>
+            <p>Pequeños humedales artificiales (grava + plantas acuáticas) remueven contaminantes por filtración y procesos biológicos.</p>
+            <ul class="list">
+              <li><strong>Dimensión:</strong> desde 1–3 m² para hogares; amplía para escuelas.</li>
+              <li><strong>Mantenimiento:</strong> limpia sedimentos cada 3–6 meses.</li>
+              <li><strong>Seguridad:</strong> evita estancamientos prolongados, controla mosquitos.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="card">
+            <span class="badge">Pluvial</span>
+            <h4>Captación de agua de lluvia</h4>
+            <p>Instala canaletas, filtros y cisternas o tinacos. La lluvia recolectada sirve para limpieza y riego.</p>
+            <ul class="list">
+              <li><strong>Primer lavado:</strong> descarta primeros litros para eliminar polvo del techo.</li>
+              <li><strong>Almacenamiento:</strong> recipientes cerrados, opacos y elevados.</li>
+              <li><strong>Uso:</strong> no potable sin tratamiento; ideal para tareas no alimentarias.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="note">En escuelas, estas tecnologías funcionan como laboratorios vivos: educación ambiental + ahorro real.</div>
+    </section>
+
+    <section id="datos">
+      <h2>Situación del agua en la comunidad: datos y gráficos</h2>
+
+      <div class="grid">
+        <div class="col-8">
+          <div class="chart-panel">
+            <h3>Consumo estimado por hogar (mensual)</h3>
+            <p class="note">Arrastra el control para simular el consumo y observar el impacto en la red.</p>
+            <div class="flex">
+              <label for="sliderConsumo">Consumo promedio (litros/día):</label>
+              <input id="sliderConsumo" type="range" min="80" max="300" value="140" />
+              <span id="sliderValue">140 L/día</span>
+            </div>
+            <canvas id="chartConsumo"></canvas>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="chart-panel">
+            <h3>Reporte de fugas y solución</h3>
+            <canvas id="chartFugas"></canvas>
+            <p class="note">La reparación oportuna reduce pérdidas y mejora la presión para todos.</p>
+          </div>
+        </div>
+      </div>
+
+     
+    <section id="galeria">
+      <h2>Imágenes: prácticas y entorno de Palmar de Bravo</h2>
+      <div class="gallery">
+        <figure class="item">
+          <img src="https://th.bing.com/th/id/OIP.-ss-CCdpgCPEwfKT9kEOXwAAAA?w=150&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="Sistema de captación de agua de lluvia con canaletas" />
+          <figcaption class="caption">Canaletas y primer lavado para captación de lluvia</figcaption>
+        </figure>
+        <figure class="item">
+          <img src="https://th.bing.com/th/id/OIP.Rw7kqBwRhdMAiy67j0jYgwAAAA?w=240&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="Humedal artificial con plantas acuáticas" />
+          <figcaption class="caption">Humedales artificiales: filtración natural</figcaption>
+        </figure>
+        <figure class="item">
+          <img src="https://th.bing.com/th/id/OIP.l_VJ5fYDEXsuOm3CtB9UBgHaEc?w=231&h=182&c=7&r=0&o=7&pid=1.7&rm=3" alt="Riego por goteo en huerto escolar" />
+          <figcaption class="caption">Riego por goteo: eficiente y accesible</figcaption>
+        </figure>
+      </div>
+    
+
+    <section id="propuestas">
+      <h2>Acciones y propuestas para la comunidad</h2>
+      <div class="grid">
+        <div class="col-6">
+          <div class="card">
+            <h3>Educación y participación</h3>
+            <ul class="list">
+              <li><strong>Talleres escolares:</strong> armado de filtros caseros, medición de caudal y campañas de ahorro.</li>
+              <li><strong>Brigadas vecinales:</strong> identificación de fugas y limpieza de canales y bocas de tormenta.</li>
+              <li><strong>Datos abiertos:</strong> registro de consumos, incidencias y soluciones (tablas y gráficos del sitio).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="card">
+            <h3>Infraestructura y tecnología</h3>
+            <ul class="list">
+              <li><strong>Cisternas/Tinacos:</strong> fomentar instalación con filtros de entrada y mantenimiento anual.</li>
+              <li><strong>Humedales modulares:</strong> para escuelas y parques, con señalética educativa.</li>
+              <li><strong>Sensores básicos:</strong> medidores de nivel y detectores de humedad en jardin para optimizar riego.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="cta-row">
+        <button class="btn" onclick="alert('Gracias por sumarte. Coordina con tu escuela o vecinos para agendar la primera jornada.')">Sumarte al PEC</button>
+        <button class="btn secondary" onclick="scrollToId('contacto')">Contactar al comité</button>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <h2>Contacto y participación</h2>
+      <p>
+        ¿Tienes datos, fotos o reportes de tu zona? Comparte la información con el comité escolar/comunitario para integrarla al mapa y a los gráficos.
+      </p>
+      <div class="grid">
+        <div class="col-6">
+          <div class="card">
+            <h3>Formulario breve</h3>
+            <form id="formContacto" onsubmit="handleForm(event)">
+              <div style="display:grid; gap:10px">
+                <label>Nombre<input type="text" name="nombre" required style="width:100%; padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,.18); background: transparent; color: var(--text)"></label>
+                <label>Correo<input type="email" name="correo" required style="width:100%; padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,.18); background: transparent; color: var(--text)"></label>
+                <label>Mensaje<textarea name="mensaje" rows="4" required style="width:100%; padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,.18); background: transparent; color: var(--text)"></textarea></label>
+                <button class="btn" type="submit">Enviar</button>
+              </div>
+            </form>
+            <p class="note" id="formStatus"></p>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="card">
+            <h3>Cómo se usa la información</h3>
+            <ul class="list">
+              <li><strong>Mapa:</strong> ubicamos reportes y priorizamos acciones.</li>
+              <li><strong>Gráficos:</strong> visualizamos tendencias y necesidades.</li>
+              <li><strong>Propuestas:</strong> diseñamos soluciones con base en evidencia comunitaria.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="foot-links">
+      <a href="#uso-responsable">Uso responsable</a>
+      <a href="#tecnologias">Tecnologías</a>
+      <a href="#datos">Datos y gráficos</a>
+      <a href="#propuestas">Propuestas</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <div style="margin-top:8px">PEC Agua y Comunidad — Palmar de Bravo, PUE</div>
+  </footer>
+
+  <script>
+    // Utilidad: scroll suave por id
+    function scrollToId(id){
+      const el = document.getElementById(id);
+      if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}) }
+    }
+
+    // Formulario (demo)
+    function handleForm(e){
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const nombre = fd.get('nombre');
+      document.getElementById('formStatus').textContent =
+        `Gracias, ${nombre}. Tu mensaje fue registrado (demostración local).`;
+      e.target.reset();
+    }
+
+    // Gráfico simple sin librerías (línea)
+    const consumoCanvas = document.getElementById('chartConsumo');
+    const fugasCanvas   = document.getElementById('chartFugas');
+    const ctxConsumo = consumoCanvas.getContext('2d');
+    const ctxFugas   = fugasCanvas.getContext('2d');
+
+    function drawGrid(ctx, w, h){
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,.12)';
+      ctx.lineWidth = 1;
+      for(let x = 40; x < w; x += 60){ ctx.beginPath(); ctx.moveTo(x, 20); ctx.lineTo(x, h-30); ctx.stroke(); }
+      for(let y = 20; y < h-20; y += 40){ ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(w-20, y); ctx.stroke(); }
+      ctx.restore();
+    }
+    function drawAxes(ctx, w, h, title){
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,.4)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(40, 20); ctx.lineTo(40, h-30); ctx.lineTo(w-20, h-30); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,.7)';
+      ctx.font = '12px system-ui';
+      ctx.fillText(title, 50, 32);
+      ctx.restore();
+    }
+
+    // Datos iniciales
+    const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+    let consumoBase = 140; // L/día
+    let consumoMensual = meses.map((_, i) => Math.round(consumoBase * 30 * (1 + 0.03*Math.sin(i))));
+
+    function drawConsumo(){
+      const w = consumoCanvas.width, h = consumoCanvas.height;
+      ctxConsumo.clearRect(0,0,w,h);
+      drawGrid(ctxConsumo, w, h);
+      drawAxes(ctxConsumo, w, h, 'Litros por mes (estimado)');
+
+      // Escalas
+      const maxVal = Math.max(...consumoMensual) * 1.15;
+      const x0 = 40, y0 = h-30, x1 = w-20, y1 = 20;
+      const dx = (x1 - x0) / (meses.length - 1);
+      function yScale(v){ return y0 - (v/maxVal) * (y0 - y1); }
+
+      // Línea principal
+      ctxConsumo.save();
+      ctxConsumo.strokeStyle = '#22d3ee';
+      ctxConsumo.lineWidth = 2;
+      ctxConsumo.beginPath();
+      meses.forEach((m, i) => {
+        const x = x0 + dx * i;
+        const y = yScale(consumoMensual[i]);
+        if(i===0) ctxConsumo.moveTo(x,y); else ctxConsumo.lineTo(x,y);
+      });
+      ctxConsumo.stroke();
+
+      // Puntos
+      ctxConsumo.fillStyle = '#22d3ee';
+      meses.forEach((m, i) => {
+        const x = x0 + dx * i;
+        const y = yScale(consumoMensual[i]);
+        ctxConsumo.beginPath();
+        ctxConsumo.arc(x,y,3,0,Math.PI*2);
+        ctxConsumo.fill();
+        ctxConsumo.fillStyle = 'rgba(255,255,255,.7)';
+        ctxConsumo.fillText(m, x-10, y0+14);
+        ctxConsumo.fillStyle = '#22d3ee';
+      });
+
+      // Área suave (sombra)
+      ctxConsumo.beginPath();
+      ctxConsumo.moveTo(x0, y0);
+      meses.forEach((m, i) => {
+        const x = x0 + dx * i;
+        const y = yScale(consumoMensual[i]);
+        ctxConsumo.lineTo(x,y);
+      });
+      ctxConsumo.lineTo(x1, y0); ctxConsumo.closePath();
+      ctxConsumo.fillStyle = 'rgba(34,211,238,.14)';
+      ctxConsumo.fill();
+      ctxConsumo.restore();
+    }
+
+    // Barras de fugas
+    const estados = ['Reportadas','En proceso','Reparadas'];
+    let fugasData = [28, 12, 20];
+
+    function drawFugas(){
+      const w = fugasCanvas.width, h = fugasCanvas.height;
+      ctxFugas.clearRect(0,0,w,h);
+      drawGrid(ctxFugas, w, h);
+      drawAxes(ctxFugas, w, h, 'Incidentes (últimos 3 meses)');
+      const x0 = 40, y0 = h-30, x1 = w-20, y1 = 20;
+      const maxVal = Math.max(...fugasData) * 1.25;
+      const bw = 60, gap = 40;
+      const colors = ['#ef4444', '#f59e0b', '#10b981'];
+
+      estados.forEach((e, i) => {
+        const x = x0 + i * (bw + gap);
+        const hBar = ((fugasData[i]/maxVal) * (y0 - y1));
+        ctxFugas.fillStyle = colors[i];
+        ctxFugas.fillRect(x, y0 - hBar, bw, hBar);
+        ctxFugas.fillStyle = 'rgba(255,255,255,.8)';
+        ctxFugas.font = '12px system-ui';
+        ctxFugas.fillText(e, x, y0 + 14);
+        ctxFugas.fillText(fugasData[i], x + 20, y0 - hBar - 6);
+      });
+    }
+
+    // Slider interacción
+    const slider = document.getElementById('sliderConsumo');
+    const sliderVal = document.getElementById('sliderValue');
+    slider.addEventListener('input', (e) => {
+      consumoBase = Number(e.target.value);
+      sliderVal.textContent = `${consumoBase} L/día`;
+      consumoMensual = meses.map((_, i) => Math.round(consumoBase * 30 * (1 + 0.03*Math.sin(i))));
+      // también ajustamos fugas: más consumo => potencialmente más reportes
+      fugasData = [Math.round(20 + (consumoBase-120)/5), Math.round(10 + (consumoBase-120)/10), Math.round(15 + (180-consumoBase)/8)];
+      drawConsumo();
+      drawFugas();
+    });
+
+    // Mapa interactivo
+    let markerType = 'fuga';
+    const svg = document.getElementById('mapSvg');
+    function setMarkerType(type){ markerType = type; }
+    function clearMarkers(){
+      [...svg.querySelectorAll('.marker')].forEach(n => n.remove());
+    }
+    function colorFor(type){
+      if(type==='fuga') return '#ef4444';
+      if(type==='contaminacion') return '#f59e0b';
+      return '#22d3ee';
+    }
+    svg.addEventListener('click', (evt) => {
+      const pt = svg.createSVGPoint();
+      pt.x = evt.clientX; pt.y = evt.clientY;
+      const loc = pt.matrixTransform(svg.getScreenCTM().inverse());
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', loc.x);
+      c.setAttribute('cy', loc.y);
+      c.setAttribute('r', 6);
+      c.setAttribute('fill', colorFor(markerType));
+      c.setAttribute('class', 'marker');
+      c.setAttribute('opacity', '0.9');
+      svg.appendChild(c);
+    });
+
+    // Inicialización
+    function init(){
+      // tamaño físico del canvas acorde al CSS
+      [consumoCanvas, fugasCanvas].forEach(cv => {
+        const rect = cv.getBoundingClientRect();
+        cv.width = Math.round(rect.width * devicePixelRatio);
+        cv.height = Math.round(rect.height * devicePixelRatio);
+        const ctx = cv.getContext('2d');
+        ctx.scale(devicePixelRatio, devicePixelRatio);
+      });
+      drawConsumo();
+      drawFugas();
+    }
+    window.addEventListener('resize', init);
+    init();
+  </script>
+
+</body>
+</html>
